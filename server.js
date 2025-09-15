@@ -1,7 +1,7 @@
 // server.js
 // Google Drive Folder Video Viewer with API Key support
 // Paste your API key below 👇
-const API_KEY = "AlzaSyA9VZQRmfrA4d-MTQH37yRzMMkpQS-JHVI";
+const API_KEY = "AIzaSyA9VZQRmfrA4d-MTQH37yRzMMkpQS-JHVU";
 
 const express = require("express");
 const fetch = global.fetch || require("node-fetch"); // for Node <18
