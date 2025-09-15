@@ -1,6 +1,7 @@
 // server.js
-// Self-contained Node.js app that streams videos from a PUBLIC Google Drive folder.
-// Paste the folder link/ID in the frontend. No env vars needed.
+// Google Drive Folder Video Viewer with API Key support
+// Paste your API key below 👇
+const API_KEY = "AlzaSyA9VZQRmfrA4d-MTQH37yRzMMkpQS-JHVI";
 
 const express = require("express");
 const fetch = global.fetch || require("node-fetch"); // for Node <18
@@ -9,8 +10,6 @@ const PORT = 3000;
 
 // === Helpers ===
 function extractFolderId(linkOrId) {
-  // Accepts a full link like https://drive.google.com/drive/folders/XXXXX
-  // or just the raw folder ID
   const match = String(linkOrId).match(/[-\w]{10,}/);
   return match ? match[0] : null;
 }
@@ -20,6 +19,7 @@ const LIST_PAGE_SIZE = 1000;
 function driveUrl(path, params = {}) {
   const url = new URL(`${DRIVE_API_BASE}${path}`);
   Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+  url.searchParams.set("key", API_KEY); // attach API key
   return url.toString();
 }
 
@@ -53,7 +53,7 @@ async function getFileMeta(id) {
 
 // === Routes ===
 
-// Homepage: input for folder link
+// Homepage
 app.get("/", (req, res) => {
   res.send(`<!doctype html>
   <html>
@@ -84,7 +84,7 @@ app.get("/", (req, res) => {
   </html>`);
 });
 
-// Folder view: list files
+// Folder view
 app.get("/folder/:fid", async (req, res) => {
   const folderId = extractFolderId(req.params.fid);
   if (!folderId) return res.status(400).send("Invalid folder ID");
